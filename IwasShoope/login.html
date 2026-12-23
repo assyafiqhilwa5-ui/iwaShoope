@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - IwaShoope</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --shopee-orange: #ee4d2d;
+            --shopee-orange-hover: #f05d40;
+        }
+        body {
+            background-color: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0; padding: 0;
+        }
+        .shopee-header {
+            background: #ffffff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+        .shopee-header-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .shopee-logo-brand {
+            display: flex; align-items: center; gap: 15px; text-decoration: none;
+        }
+        .shopee-logo-brand i { font-size: 32px; color: var(--shopee-orange); }
+        .shopee-logo-brand .brand-title { font-size: 26px; font-weight: 800; color: var(--shopee-orange); }
+        .shopee-logo-brand .page-title { font-size: 20px; color: #222; font-weight: 500; border-left: 1px solid #e0e0e0; padding-left: 15px; }
+        .help-link { color: var(--shopee-orange); text-decoration: none; font-size: 14px; font-weight: 500; }
+        .shopee-main {
+            background-color: var(--shopee-orange);
+            min-height: calc(100vh - 140px);
+            display: flex; align-items: center; justify-content: center; padding: 40px 20px;
+        }
+        .shopee-content-wrapper {
+            max-width: 1040px; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 40px;
+        }
+        .shopee-banner-left { flex: 1; color: #ffffff; text-align: center; display: none; }
+        @media (min-width: 850px) { .shopee-banner-left { display: block; } }
+        .shopee-banner-left i { font-size: 120px; margin-bottom: 20px; opacity: 0.95; }
+        .shopee-banner-left h1 { font-size: 34px; font-weight: 700; margin-bottom: 10px; }
+        .shopee-banner-left p { font-size: 18px; opacity: 0.9; }
+        .shopee-form-card {
+            background: #ffffff; width: 100%; max-width: 400px; border-radius: 4px; padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15); margin: 0 auto;
+        }
+        .form-header-title { font-size: 20px; font-weight: 500; color: #222; margin-bottom: 25px; }
+        .input-group-shopee { position: relative; margin-bottom: 15px; }
+        .input-group-shopee input {
+            width: 100%; height: 42px; padding: 10px 40px 10px 12px;
+            border: 1px solid #ccc; border-radius: 2px; font-size: 14px; outline: none; box-sizing: border-box;
+        }
+        .toggle-password-btn {
+            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; color: #757575; cursor: pointer; font-size: 14px;
+        }
+        .btn-shopee-submit {
+            width: 100%; height: 42px; background-color: var(--shopee-orange); color: #ffffff;
+            border: none; border-radius: 2px; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;
+        }
+        .btn-shopee-submit:hover { background-color: var(--shopee-orange-hover); }
+        .btn-shopee-demo {
+            width: 100%; height: 40px; background-color: #ffc107; color: #222;
+            border: none; border-radius: 2px; font-size: 13px; font-weight: 700; cursor: pointer;
+            margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .divider-or { display: flex; align-items: center; margin: 20px 0; color: #ccc; font-size: 12px; text-transform: uppercase; }
+        .divider-or::before, .divider-or::after { content: ""; flex: 1; height: 1px; background: #dbdbdb; }
+        .divider-or span { padding: 0 10px; color: #ccc; }
+        .social-login-grid { display: flex; gap: 10px; }
+        .social-btn {
+            flex: 1; height: 38px; border: 1px solid rgba(0,0,0,0.26); border-radius: 2px;
+            background: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: #555; cursor: pointer;
+        }
+        .form-footer-toggle { text-align: center; margin-top: 25px; font-size: 14px; color: rgba(0,0,0,0.26); }
+        .form-footer-toggle a { color: var(--shopee-orange); font-weight: 600; text-decoration: none; cursor: pointer; }
+        .shopee-footer { background: #fbfbfb; padding: 20px; text-align: center; font-size: 12px; color: rgba(0,0,0,0.54); border-top: 1px solid #e8e8e8; }
+    </style>
+</head>
+<body>
+    <header class="shopee-header">
+        <div class="shopee-header-container">
+            <a href="produk.html" class="shopee-logo-brand">
+                <i class="fas fa-bag-shopping"></i>
+                <span class="brand-title">IwaShoope</span>
+                <span class="page-title" id="page-header-text">Log In</span>
+            </a>
+            <a href="produk.html" class="help-link">Kembali ke Toko</a>
+        </div>
+    </header>
+
+    <main class="shopee-main">
+        <div class="shopee-content-wrapper">
+            <div class="shopee-banner-left">
+                <i class="fas fa-store"></i>
+                <h1>IwaShoope Marketplace</h1>
+                <p>Jual Beli Online Mudah, Murah, dan Aman!</p>
+            </div>
+            <div class="shopee-form-card">
+                <div id="login-box">
+                    <div class="form-header-title">Log In</div>
+                    <form id="login-form">
+                        <div class="input-group-shopee">
+                            <input type="text" id="login-email" placeholder="No. Handphone / Email / Username" required>
+                        </div>
+                        <div class="input-group-shopee">
+                            <input type="password" id="login-password" placeholder="Password" required>
+                            <button type="button" class="toggle-password-btn" onclick="togglePassword('login-password', this)"><i class="fas fa-eye"></i></button>
+                        </div>
+                        <button type="submit" class="btn-shopee-submit">LOG IN</button>
+                        <button type="button" id="demo-login-btn" class="btn-shopee-demo"><i class="fas fa-user-check"></i> Masuk Akun Demo</button>
+                    </form>
+                    <div class="divider-or"><span>OR</span></div>
+                    <div class="social-login-grid">
+                        <button type="button" class="social-btn" onclick="alert('Simulasi login Facebook')"><i class="fab fa-facebook" style="color: #1877f2;"></i> Facebook</button>
+                        <button type="button" class="social-btn" onclick="alert('Simulasi login Google')"><i class="fab fa-google" style="color: #ea4335;"></i> Google</button>
+                    </div>
+                    <div class="form-footer-toggle">Baru di IwaShoope? <a onclick="toggleAuthMode()">Daftar</a></div>
+                </div>
+
+                <div id="register-box" style="display: none;">
+                    <div class="form-header-title">Daftar Akun</div>
+                    <form id="register-form">
+                        <div class="input-group-shopee"><input type="text" id="reg-name" placeholder="Nama Lengkap" required></div>
+                        <div class="input-group-shopee"><input type="email" id="reg-email" placeholder="Email" required></div>
+                        <div class="input-group-shopee">
+                            <input type="password" id="reg-password" placeholder="Password" required>
+                            <button type="button" class="toggle-password-btn" onclick="togglePassword('reg-password', this)"><i class="fas fa-eye"></i></button>
+                        </div>
+                        <button type="submit" class="btn-shopee-submit">DAFTAR</button>
+                    </form>
+                    <div class="form-footer-toggle">Punya akun? <a onclick="toggleAuthMode()">Log In</a></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="shopee-footer"><p>&copy; 2026 IwaShoope. Hak Cipta Dilindungi.</p></footer>
+
+    <script>
+        function toggleAuthMode() {
+            const loginBox = document.getElementById("login-box");
+            const registerBox = document.getElementById("register-box");
+            const pageText = document.getElementById("page-header-text");
+            if (loginBox.style.display === "none") {
+                loginBox.style.display = "block"; registerBox.style.display = "none"; pageText.textContent = "Log In";
+            } else {
+                loginBox.style.display = "none"; registerBox.style.display = "block"; pageText.textContent = "Daftar";
+            }
+        }
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector("i");
+            if (input.type === "password") { input.type = "text"; icon.className = "fas fa-eye-slash"; }
+            else { input.type = "password"; icon.className = "fas fa-eye"; }
+        }
+    </script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

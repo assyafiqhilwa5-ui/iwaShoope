@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - IwaShoope (NusaMart)</title>
+    <!-- Hubungkan File CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- FontAwesome Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navbar Utama -->
+    <header>
+        <div class="navbar">
+            <div class="logo">IwaShoope <span style="font-size: 14px; color: #fff;">(NusaMart)</span></div>
+            <nav class="nav-links">
+                <a href="produk.html"><i class="fas fa-home"></i> Beranda</a>
+                <a href="produk.html"><i class="fas fa-store"></i> Produk</a>
+                <a href="card.html" class="cart-badge-container">
+                    <i class="fas fa-shopping-cart"></i> Keranjang
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="#" id="logout-btn" style="color: #ff6b6b;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 40px;">
+        <div style="margin-bottom: 20px;">
+            <a href="produk.html" class="btn-primary" style="background: #757575; padding: 6px 12px; font-size: 14px;"><i class="fas fa-arrow-left"></i> Kembali ke Produk</a>
+        </div>
+
+        <div id="product-detail-container" style="background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; flex-wrap: wrap; gap: 30px;">
+            <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: var(--primary-dark); color: #fff; text-align: center; padding: 20px; margin-top: 40px;">
+        <p>&copy; 2026 IwaShoope (NusaMart). Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- Hubungkan File JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/product.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const selectedId = localStorage.getItem("selectedProductId");
+            const container = document.getElementById("product-detail-container");
+
+            if (!selectedId || typeof products === "undefined") {
+                container.innerHTML = "<p>Produk tidak ditemukan.</p>";
+                return;
+            }
+
+            const product = products.find(p => p.id == selectedId);
+            if (!product) {
+                container.innerHTML = "<p>Produk tidak ditemukan.</p>";
+                return;
+            }
+
+            container.innerHTML = `
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="${product.image}" alt="${product.name}" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 8px;" onerror="this.src='https://via.placeholder.com/400x300?text=IwaShoope'">
+                </div>
+                <div style="flex: 2; min-width: 300px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <span style="font-size: 14px; color: #757575; text-transform: uppercase;">Kategori: ${product.category}</span>
+                        <h1 style="font-size: 26px; margin: 10px 0; color: var(--primary-dark);">${product.name}</h1>
+                        <div style="font-size: 24px; font-weight: bold; color: var(--primary-green); margin-bottom: 10px;">Rp ${product.price.toLocaleString('id-ID')}</div>
+                        <div style="font-size: 16px; color: #f39c12; margin-bottom: 15px;">★ ${product.rating} <span style="color: #757575; font-size: 14px;">(Stok tersedia: ${product.stock})</span></div>
+                        <p style="color: #555; line-height: 1.8; margin-bottom: 20px;">${product.desc}</p>
+                    </div>
+                    <div>
+                        <button class="btn-primary" onclick="addToCart(${product.id})" style="padding: 12px 25px; font-size: 16px;"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
